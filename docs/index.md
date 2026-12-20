@@ -7,399 +7,157 @@ raba_status: "non-canonical"
 
 # RABA Field Lab
 
-## What I show here
+**An AI system can keep executing a human decision after the facts that decision was based on have changed.**
 
-I use structured analysis to examine difficult questions at the boundary between business processes, AI systems, human decisions, and real-world consequences.
+Everything still works. Every check is green. But the reason for the action is gone, and no one was asked again.
 
-The work shown here demonstrates four things:
-
-- **Structured problem analysis** — separating the actual problem from assumptions and attractive explanations.
-- **Comparison against existing solutions** — checking standards, security controls, governance approaches, and adjacent methods before proposing something new.
-- **Evidence-based decisions** — documenting why a direction should continue, change, be reused, or stop.
-- **Negative results** — treating “do not build a new mechanism” as a valid outcome when existing approaches already solve the problem well enough.
-
-This is a research portfolio, not a claim that every question requires a new framework.
+RABA Field Lab is an independent research space that examines this gap at the boundary between human decisions, AI systems, and real-world action.
 
 ---
 
-## Three examples of how I work
+## A simple example
 
-### 1. External instructions → AI agent action
+A person approves an automated process under certain conditions: a date, a map, a known state of the plant.
 
-**What I tested:**  
-Whether risks arising when an AI agent receives external instructions require a new governance mechanism.
+Later one of those conditions changes, for example a repair starts next to the line. No system records it as an event, so the system cannot see the change directly.
 
-**What I found:**  
-Existing controls — provenance, trust boundaries, authorization, policy enforcement, sandboxing, restricted capabilities, audit trails, and human approval — already cover the tested problem to a substantial degree.
+- The equipment is healthy.
+- All parameters are within limits.
+- The AI acts within its original permission.
 
-**Decision:**  
-**REUSE / STOP — no new RABA-specific mechanism justified in the tested scenario.**
+Safety systems protect against **unsafe execution**. The open question here is different:
+
+> **How can a system notice that the basis of a human approval may no longer hold, and return the decision to the human, without deciding in their place?**
+
+For any condition behind an approval, there are three states, not two:
+
+- **confirmed**: the condition is known to still hold;
+- **changed**: the condition is known to have changed;
+- **unknown**: its current state cannot be confirmed.
+
+An unknown state is not automatically the same as "no change" or "safe to proceed".
+
+*Illustrative example, not a live-system case.*
+
+---
+
+## Current research question
+
+**A human approval rests on conditions. When a material condition changes, or can no longer be confirmed, the approval may need to return to the human.**
+
+Not every change matters. Part of the research is telling material changes apart from noise.
+
+| Physical safety asks | This research asks |
+|---|---|
+| Can the action be executed safely? | Is the action still justified? |
+| Are physical limits exceeded? | Do the original premises still hold? |
+| Should execution change? | Should the decision be reconsidered? |
+
+Adjacent work already exists: intention reconsideration, goal-driven autonomy, execution monitoring, and continuous authorization for AI agents. I compare against these before claiming anything new.
+
+**Status:** open research hypothesis. Novelty and the need for a separate mechanism are not established.
+
+**Course:** `CONTINUE / PRESSURE-TEST`
+
+Three distinctions this work keeps separate:
+
+- an observation is not a determination of materiality;
+- technical capability is not authority;
+- authority to suspend execution is not authority to change the human decision.
+
+The earlier research trail, from meaning preservation to governing relationships, is kept in the [research note]({{ "/meaning-preservation-in-ai-transformation.html" | relative_url }}) and the [research area](https://github.com/komercia69-collab/raba-field-lab/tree/main/research).
+
+---
+
+## Physical test bench
+
+A small learning robot with an independent guard: the agent drives, and the guard does not simply trust it.
+
+| This bench shows | Next research step |
+|---|---|
+| **Execution safety:** can the robot keep moving within safe physical limits? | **Execution basis:** do the conditions under which a human allowed the task still hold? |
+
+The current bench is a step toward the second question, not a validation of it.
+
+*Home experiment, not a product or validation.*
+
+<video controls muted playsinline preload="metadata" width="100%" poster="{{ '/assets/robot-guard-poster.jpg' | relative_url }}">
+  <source src="{{ '/assets/robot-guard.mp4' | relative_url }}" type="video/mp4">
+  Your browser cannot play this video. <a href="{{ '/assets/robot-guard.mp4' | relative_url }}">Download it (MP4, 0.8 MB)</a>.
+</video>
+
+*Animated explanation, 36 seconds, no sound.*
+
+[Full article](https://oleksandrshuliak.substack.com/p/fast-or-safe-why-a-learning-robot)
+
+---
+
+## How I work
+
+`Question → Existing solutions → Strongest counterexample → Evidence → Residual problem → Decision`
+
+Possible decisions: `CONTINUE / MODIFY / REUSE / REASSESS / STOP`
+
+A valid result can be: **"The existing solution is strong enough. Do not build another mechanism."**
+
+---
+
+## Three investigations
+
+### 1. External instructions → AI agent action — `REUSE / STOP`
+
+**Tested:** whether external instructions to an AI agent (such as `llms.txt`) require a new governance mechanism.  
+**Found:** existing controls (provenance, trust boundaries, authorization, sandboxing, audit, human approval) already cover the tested scenario.  
+**Result:** no material residual found. No new mechanism built.
 
 [Read the worked example](https://github.com/komercia69-collab/raba-field-lab/blob/main/research/residual-problem-test-llms-txt-worked-example.md)
 
----
+### 2. Meaning preservation across AI transformation — `CONTINUE`
 
-### 2. Meaning preservation across AI transformation
-
-**What I tested:**  
-Whether information can remain technically traceable while losing meaning that later matters for a human decision.
-
-**What I found:**  
-The relevant question is not only whether data is preserved, but whether decision-relevant meaning survives transformation and handoff.
-
-**Decision:**  
-**CONTINUE — bounded unresolved research question.**
-
+**Tested:** whether information can stay traceable while losing meaning that later matters for a human decision.  
+**Found:** preserving data is not the same as preserving decision-relevant meaning.  
 [Read the research note]({{ "/meaning-preservation-in-ai-transformation.html" | relative_url }})
 
----
+### 3. Multi-agent meaning drift — `RESEARCH CASE`
 
-### 3. Multi-agent meaning drift
-
-**What I tested:**  
-Whether several agents can each follow their local rules while a changed interpretation propagates through the full workflow.
-
-**What I found:**  
-Local compliance and preserved handoffs do not automatically prove that the original meaning remained intact end-to-end.
-
-**Decision:**  
-**RESEARCH CASE — synthetic worked example, not a live-system validation.**
+**Tested:** whether agents can each follow local rules while the overall meaning drifts.  
+**Found:** local compliance does not prove end-to-end meaning was preserved.  
+*Synthetic worked example, not a live-system validation.*
 
 [Read the worked case]({{ "/multi-agent-meaning-drift-worked-case.html" | relative_url }})
 
 ---
 
-## How I approach a problem
+## Why negative results count
 
-`Question → Existing solutions → Strongest counterexample → Evidence → Residual problem → Decision`
-
-Possible decisions include:
-
-`CONTINUE / MODIFY / REUSE / REASSESS / STOP`
-
-A useful analysis may end with:
-
-**“The existing solution is already strong enough. Do not build another mechanism.”**
-
-That is a successful result when the evidence supports it.
-
----
-
-## Evidence boundary
-
-Some material on this site is based on public research, standards, and worked examples rather than deployment inside a live production system.
-
-Where evidence has not been independently reproduced or a case is synthetic, it is labelled explicitly.
-
-I treat that limitation as part of the analysis, not something to hide.
-
----
-
-## Explore deeper
-
-The sections below preserve the fuller research trail, current unresolved work, methods, evidence boundaries, and governance context behind the portfolio examples.
-
-A reader can stop at the portfolio summary above or continue into the research layer below.
-
----
-
-## Latest Research Transition
-
-### From Preserving Meaning to Preserving Governing Relationships
-
-Recent work has narrowed the question beyond whether information or provenance survives an AI-supported transformation.
-
-A process may preserve the original artifacts, evidence, and even the original wording while still changing what a governing condition means in practice.
-
-The current research question is:
-
-> **When evidence, observations, interpretations, and decisions move through an AI-supported process, what must remain invariant so that a downstream representation does not acquire meaning or authority that the original condition never gave it?**
-
-A useful shorthand is:
-
-**Reality → Observation → Evidence → Interpretation → Decision → Action**
-
-The question is not only whether each element is present or locally correct.
-
-It is also:
-
-> **What is allowed to change at each transition — and what must not?**
-
-Several distinctions are being pressure-tested:
-
-- evidence is not the same as the claim it supports;
-- observation is not the same as a determination of materiality;
-- materiality is not the same as authority;
-- technical capability is not the same as business or normative authority;
-- authority to suspend is not authority to redefine the underlying decision;
-- an unknown or unverified state is not automatically equivalent to “no change” or “safe to proceed.”
-
-This extends an earlier Physical AI / Human Oversight investigation.
-
-That investigation asked what a human was actually able to know before the last effective moment of intervention, and whether the chain could be reconstructed:
-
-**system-known → AI-mediated → human-visible → effective intervention window → human decision → physical action**
-
-The newer question is broader but still bounded: even where the chain is reconstructable, can the **type, direction, and consequence of the relationships between its states** be inspected well enough to detect a silent change in governing meaning?
-
-This is currently a research question, not a finished RABA mechanism.
-
-It does not establish that existing requirements, assurance, safety, provenance, or governance methods are insufficient.
-
-**Current status:** publicly unresolved research question.
-
-**Course:** `CONTINUE / REUSE / PRESSURE-TEST`
-
-### [Meaning Preservation in AI Transformation]({{ "/meaning-preservation-in-ai-transformation.html" | relative_url }})
-
-The research note now extends from preserving information and intent to a narrower transition question: whether governing relationships themselves remain intact as observations, evidence, interpretations, and decisions move through a process.
-
-### [Worked Case — Multi-Agent Meaning Drift]({{ "/multi-agent-meaning-drift-worked-case.html" | relative_url }})
-
-The synthetic worked case shows why preserving the original text is not always sufficient: different locally valid representations can remain individually defensible while no longer preserving the same governing condition.
----
-
-## An Investigation We Stopped
-
-### External Instructions and AI Agent Action
-
-We tested whether risks arising when an AI agent receives instructions from an external source, such as `llms.txt`, require a new RABA-specific mechanism.
-
-Before treating this as a new governance gap, we compared the problem against existing classes of controls, including:
-
-- provenance and instruction-source control;
-- trust boundaries;
-- separation of trusted and untrusted sources;
-- authorization before action;
-- policy enforcement;
-- sandboxing;
-- capability restriction;
-- logging and audit trails;
-- observability;
-- human approval and escalation for sensitive actions;
-- organisational controls around agent deployment.
-
-We then applied the **Residual Problem Test**.
-
-Instead of asking:
-
-> “Is there a new problem here?”
-
-we asked a harder question:
-
-> **If the strongest reasonable combination of existing technical and organisational controls is used, does a material governance problem still remain that actually requires a new mechanism?**
-
-Within the tested scenario, we did not establish such a residual.
-
-**Research status:** `NO MATERIAL RESIDUAL FOUND`
-
-**Course:** `REUSE / STOP`
-
-This does not mean the risk does not exist.
-
-It means we did not find sufficient grounds to create a new RABA-specific mechanism for a problem class already covered by existing approaches.
-
-**Sources and full analysis →**  
-[Public Residual Problem Test worked example](https://github.com/komercia69-collab/raba-field-lab/blob/main/research/residual-problem-test-llms-txt-worked-example.md)
-
----
-
-## When a Negative Result Is the Best Result
-
-Research does not have to produce a new framework, mechanism, or proprietary concept.
-
-Sometimes the best result is to establish that a problem is already addressed well enough by existing approaches.
-
-That can help us:
-
-- avoid building a duplicate mechanism;
-- avoid presenting an existing solution as a new development;
-- avoid continuing a direction simply because time has already been invested in it;
-- focus research on genuinely unresolved boundaries;
-- preserve resources for questions where a material residual really remains.
-
-So a result such as:
-
-**`NO MATERIAL RESIDUAL FOUND / REUSE / STOP`**
-
-does not mean the research failed.
-
-It means the hypothesis was tested and **did not provide sufficient grounds for new development**.
+Sometimes the best outcome is showing that a problem is already solved well enough. That avoids duplicate mechanisms and keeps effort on boundaries that are genuinely open.
 
 **Sometimes the best new mechanism is the one research shows we do not need to build.**
 
 ---
 
-## Research Trail
+## Methods & sources
 
-This site makes it possible to follow how research questions change over time.
+The main method is the **Residual Problem Test**: if existing solutions work in their strongest reasonable form, what material problem still remains?
 
-Not only what conclusions were reached, but also:
-
-- what we initially suspected;
-- which existing approaches we found;
-- what we tested;
-- what did not survive the challenge;
-- what remained;
-- why an investigation continued, changed direction, or stopped.
-
-This is not just a list of publications.
-
-It is:
-
-**a chronology of how the research position changes under pressure from evidence.**
-
----
-
-## How to Read the Research
-
-Each investigation is organised around a small set of questions.
-
-### Question
-
-What are we actually trying to understand?
-
-### What we checked
-
-Which existing approaches, standards, research, and adjacent solutions were examined?
-
-### What failed
-
-Which part of the original hypothesis did not survive comparison?
-
-### What survived
-
-What remained after the strongest reasonable challenge?
-
-### Result
-
-`CONTINUE / MODIFY / REUSE / REASSESS / STOP`
-
-### Sources
-
-Which public materials and evidence support the result?
-
-A reader can stop at the short summary.
-
-Or go deeper into the full worked example, sources, and research trail.
-
----
-
-## Methods & Evidence
-
-One method used in this work is the **Residual Problem Test**.
-
-Its purpose is to avoid moving too quickly from an observed problem to the development of a new RABA mechanism.
-
-The central question is:
-
-> **If an external or existing solution works in its strongest reasonable form, together with available technical and organisational controls, what material governance problem still remains?**
-
-Possible outcomes include:
-
-- RABA adds nothing;
-- an external approach is stronger;
-- an existing solution has already been found;
-- the hypothesis is falsified;
-- no material residual remains;
-- evidence is insufficient;
-- a residual remains and deserves another test.
-
-The absence of a new mechanism is a valid and useful outcome.
-
-[Read the Residual Problem Test](https://github.com/komercia69-collab/raba-field-lab/blob/main/research/residual-problem-test.md)
-
-[Research area](https://github.com/komercia69-collab/raba-field-lab/tree/main/research)
-
-[Case area](https://github.com/komercia69-collab/raba-field-lab/tree/main/cases)
-
-[Research templates](https://github.com/komercia69-collab/raba-field-lab/tree/main/templates)
-
-<div class="research-navigation" aria-label="Research navigation">
-  <div class="research-navigation__label">Research navigation</div>
-  <div class="research-navigation__links">
-    <a href="https://github.com/komercia69-collab/raba-field-lab/blob/main/research/residual-problem-test.md">← Method</a>
-    <a href="https://github.com/komercia69-collab/raba-field-lab/blob/main/docs/index.md">Open source</a>
-    <a href="https://raw.githubusercontent.com/komercia69-collab/raba-field-lab/main/docs/index.md">Raw / download</a>
-    <a href="https://github.com/komercia69-collab/raba-field-lab/blob/main/research/residual-problem-test-llms-txt-worked-example.md">Worked example →</a>
-  </div>
-</div>
-
----
-
-## Field Lab Boundary
-
-RABA Field Lab is a public research environment.
-
-Material here may challenge existing RABA hypotheses.
-
-It does not automatically change RABA.
-
-Publication here does not mean:
-
-- canon;
-- validation;
-- adoption;
-- endorsement;
-- partnership;
-- certification;
-- compliance;
-- commercial readiness;
-- automatic architectural change.
-
-**Field Lab can challenge RABA.  
-Field Lab cannot modify RABA.**
-
-External evidence may challenge an assumption.
-
-It does not itself authorize a replacement architecture.
-
-[Read the Field Lab governance boundary](https://github.com/komercia69-collab/raba-field-lab/blob/main/GOVERNANCE.md)
-
----
-
-## Human Owner Authority
-
-AI may assist with:
-
-- research;
-- comparison;
-- evidence mapping;
-- structuring;
-- drafting;
-- review;
-- language and editing support.
-
-Final decisions about:
-
-- research direction;
-- publication;
-- architectural change;
-- status promotion;
-- canonicalization
-
-remain with the Human Owner.
+[Residual Problem Test](https://github.com/komercia69-collab/raba-field-lab/blob/main/research/residual-problem-test.md) · [Research](https://github.com/komercia69-collab/raba-field-lab/tree/main/research) · [Cases](https://github.com/komercia69-collab/raba-field-lab/tree/main/cases) · [Templates](https://github.com/komercia69-collab/raba-field-lab/tree/main/templates)
 
 ---
 
 ## Research contact
 
-Relevant prior work, challenge cases, and bounded research questions are welcome.
+Relevant prior work, counterexamples, and bounded research questions are welcome.
 
-[LinkedIn](https://www.linkedin.com/in/oleksandr-shuliak-49039285/) · [Email](https://mail.google.com/mail/?view=cm&fs=1&to=raba.fieldlab@gmail.com)
-
-`raba.fieldlab@gmail.com`
-
-No employment, partnership, validation, or adoption is implied by contact or exchange.
+[LinkedIn](https://www.linkedin.com/in/oleksandr-shuliak-49039285/) · [Email](https://mail.google.com/mail/?view=cm&fs=1&to=raba.fieldlab@gmail.com) · `raba.fieldlab@gmail.com`
 
 ---
 
-## Transparency Note
+## Boundaries and transparency
 
-This public research interface reflects research directed and reviewed by the Human Owner.
+This is a non-canonical public research space. Publication here does not mean canon, validation, adoption, endorsement, partnership, certification, compliance, or commercial readiness. Contact implies no employment, partnership, validation, or adoption. Some material is based on public research and synthetic examples; such cases are labelled.
 
-ChatGPT is used as a research, comparison, structuring, language, and editing assistant.
+**Field Lab can challenge RABA. Field Lab cannot modify RABA.**
 
-AI-assisted analysis does not constitute independent authority, approval, validation, or canonicalization.
+All research direction, publication, and status decisions remain with the Human Owner. AI assistants (ChatGPT; Claude) support research, comparison, structuring, and editing. AI-assisted analysis is not approval, validation, or canonicalization. Final responsibility for public content remains with the Human Owner.
 
-Final responsibility for public content remains with the Human Owner.
+[Field Lab governance boundary](https://github.com/komercia69-collab/raba-field-lab/blob/main/GOVERNANCE.md)
